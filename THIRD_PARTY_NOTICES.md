@@ -31,10 +31,6 @@
 - 本 repo 新增（非上游）档案：`README.md`、`THIRD_PARTY_NOTICES.md`、
   `THIRD_PARTY_NOTICES.sha256`、`index.js`、`index.d.ts`、`cordis.patch.yml`、
   `verify-fidelity.mjs`、`test/`。
-- 非上游逐字的改动（不在逐字表内）：共用 CI 呼叫档 `.github/workflows/ci.yml`；拿掉 `paths` 篩選的
-  `.github/workflows/codex-imagegen-tests.yml`；`packages/baoyu-chrome-cdp/src/index.test.ts` 的
-  `gracefulKillChrome` 测试——上游版本在端口释放后立刻断言子行程已退出，但退出事件可能晚一点才送到，
-  CI 上偶尔失败；这里在断言前多等一次退出事件（只改测试，`src/index.ts` 仍是逐字）。
 - 逐字档案的 SHA-256 与 `THIRD_PARTY_NOTICES.sha256` 相同
   （`verify-fidelity.mjs` 自动核对两者，并在 `npm prepare` / `npm prepack` 时执行）。
 
@@ -62,8 +58,8 @@ cmp -s docs/UPSTREAM-README.md /tmp/upstream/README.md
 cmp -s docs/UPSTREAM-README.zh.md /tmp/upstream/README.zh.md
 ```
 
-## 逐字档案 SHA-256（914 档）
+## 逐字档案 SHA-256（916 档）
 
 完整清单见 [`THIRD_PARTY_NOTICES.sha256`](./THIRD_PARTY_NOTICES.sha256)
-（每行 `sha256  相对路径`，共 914 行）。该档是逐字杂凑的唯一真值来源，
+（每行 `sha256  相对路径`，共 916 行）。该档是逐字杂凑的唯一真值来源，
 `verify-fidelity.mjs` 逐档核对，避免与本文档双份维护产生漂移。

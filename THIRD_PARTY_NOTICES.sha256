@@ -107,6 +107,7 @@
 1d5267215c5451f530ed4c3c81948f2ea3fba72878df854a6c1851b190697d01  scripts/build-shared-package.mjs
 1dc4b67e95264841eff079dee86eb62c8859a2655c4750a896db708ea5032014  skills/baoyu-image-gen/scripts/providers/zai.test.ts
 1e33d6e49e810f24e6958f883ec918a7f37de995d717b087bd29b411264edae8  skills/baoyu-xhs-images/references/presets/pop.md
+1ec19d3620dc7d20832ff20d1fd294c450683a38e29fe333a966f956c68e4d8b  packages/baoyu-chrome-cdp/src/index.test.ts
 1edc0a081b47d6389566d2cdf5baf071daf7ab11881d6bf0dc8300e6acd2ebdc  screenshots/article-illustrator-styles/watercolor.webp
 1f4f1efe760afc27d376c596897bac25ce276eb4a8f4cd3637223d24b4213560  screenshots/xhs-images-styles/retro.webp
 1f57ea5de18161cba8d23c66ab023466162bc438dd0e4351fb56e03b6b764e93  skills/baoyu-post-to-x/scripts/package.json
