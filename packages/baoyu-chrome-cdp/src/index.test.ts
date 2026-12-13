@@ -353,6 +353,8 @@ test("gracefulKillChrome waits for the Chrome process to exit and release its po
   assert.equal(await waitForChromeDebugPort(port, 1_000).catch(() => null), null);
 
   await gracefulKillChrome(child, port, 4_000);
+  // gracefulKillChrome returns once the port is free, which can be just before the exit event arrives.
+  if (child.exitCode === null && child.signalCode === null) await new Promise((resolve) => child.once("exit", resolve));
 
   assert.ok(child.exitCode !== null || child.signalCode !== null);
   assert.equal(
