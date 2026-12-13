@@ -43,6 +43,10 @@ const VERBATIM_ROOT_FILES = [
   'bun.lockb',
 ];
 
+// 不是上游逐字内容的档案：共用 CI 呼叫档（repo-baseline 对帐管理），和拿掉 paths 篩選的 codex-imagegen
+// 测试（GitHub 文件：被 paths 跳过的 workflow 会让必过检查停在 Pending，所以要每张 PR 都跑）。
+const ADAPTED = new Set(['.github/workflows/ci.yml', '.github/workflows/codex-imagegen-tests.yml']);
+
 function sha256(file) {
   return createHash('sha256').update(readFileSync(file)).digest('hex');
 }
@@ -71,7 +75,8 @@ for (const line of readFileSync(MANIFEST, 'utf8').split('\n')) {
 const actualFiles = new Set();
 for (const dir of VERBATIM_DIRS) {
   for (const file of walk(join(ROOT, dir))) {
-    actualFiles.add(relative(ROOT, file));
+    const rel = relative(ROOT, file);
+    if (!ADAPTED.has(rel)) actualFiles.add(rel);
   }
 }
 for (const file of VERBATIM_ROOT_FILES) {
