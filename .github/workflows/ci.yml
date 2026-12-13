@@ -1,0 +1,16 @@
+name: ci
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: ["main"]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  ci:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    uses: GongYuanCaiJi/.github/.github/workflows/ci.yml@main

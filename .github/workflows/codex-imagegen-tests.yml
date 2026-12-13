@@ -2,13 +2,7 @@ name: codex-imagegen tests
 
 on:
   push:
-    paths:
-      - 'packages/baoyu-codex-imagegen/**'
-      - '.github/workflows/codex-imagegen-tests.yml'
   pull_request:
-    paths:
-      - 'packages/baoyu-codex-imagegen/**'
-      - '.github/workflows/codex-imagegen-tests.yml'
   workflow_dispatch:
 
 jobs:

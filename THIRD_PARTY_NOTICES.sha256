@@ -313,7 +313,6 @@
 564ae4ac1381e768c3622fcab7d736088cba80cb78e6e2e2386336a948510176  skills/baoyu-danger-x-to-markdown/scripts/tweet-article.ts
 567725536a50f7d816d84f31453d11f69bea268b34849b38e226916e88547328  screenshots/comic-styles/shoujo.webp
 56853a7cac787789e326dacf0d45bb4915b7358ea25fb5c048ae59c4c07697df  skills/baoyu-post-to-wechat/scripts/wechat-agent-browser.ts
-5685821cf0575c7913697bf78a3062daf68d2e2f7b654cea916747b99d2d2726  .github/workflows/codex-imagegen-tests.yml
 56a4ff93d5c3227db7f315077b6273ab92f5c43d2bf115e8b8f8460eda5b1828  packages/baoyu-md/dist/code-themes/foundation.min.css
 56a4ff93d5c3227db7f315077b6273ab92f5c43d2bf115e8b8f8460eda5b1828  packages/baoyu-md/src/code-themes/foundation.min.css
 56f9d7f5a0d0b58c87ba9a30b351e6a6610fe790243a5a687f3c8968ca31dece  skills/baoyu-slide-deck/references/styles/dark-atmospheric.md

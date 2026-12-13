@@ -43,6 +43,10 @@ const VERBATIM_ROOT_FILES = [
   'bun.lockb',
 ];
 
+const ADAPTED = new Set(['.github/workflows/ci.yml', '.github/workflows/codex-imagegen-tests.yml']);
+
+const GENERATED = new Set(['skills/baoyu-post-to-wechat/scripts/package-lock.json']);
+
 function sha256(file) {
   return createHash('sha256').update(readFileSync(file)).digest('hex');
 }
@@ -71,7 +75,8 @@ for (const line of readFileSync(MANIFEST, 'utf8').split('\n')) {
 const actualFiles = new Set();
 for (const dir of VERBATIM_DIRS) {
   for (const file of walk(join(ROOT, dir))) {
-    actualFiles.add(relative(ROOT, file));
+    const rel = relative(ROOT, file);
+    if (!ADAPTED.has(rel) && !GENERATED.has(rel)) actualFiles.add(rel);
   }
 }
 for (const file of VERBATIM_ROOT_FILES) {
