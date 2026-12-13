@@ -43,11 +43,8 @@ const VERBATIM_ROOT_FILES = [
   'bun.lockb',
 ];
 
-// 不是上游逐字内容的档案：共用 CI 呼叫档（repo-baseline 对帐管理），和拿掉 paths 篩選的 codex-imagegen
-// 测试（GitHub 文件：被 paths 跳过的 workflow 会让必过检查停在 Pending，所以要每张 PR 都跑）。
 const ADAPTED = new Set(['.github/workflows/ci.yml', '.github/workflows/codex-imagegen-tests.yml']);
 
-// CI 的 test.yml（上游逐字档）在这个目录跑 `npm install`，会产生 package-lock.json；这是安装产物，不是上游内容。
 const GENERATED = new Set(['skills/baoyu-post-to-wechat/scripts/package-lock.json']);
 
 function sha256(file) {
